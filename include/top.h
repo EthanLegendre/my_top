@@ -10,5 +10,35 @@
     #include "../include/biglib.h"
     #include <ncurses.h>
 
+typedef struct feature_upper {
+    char *day_time;
+    char *power_time;
+    int number_user_log;
+    double load_average1;
+    double load_average2;
+    double load_average3;
+    int nbr_task_total;
+    int nrb_task_running;
+    int nbr_task_sleeping;
+    int nrb_task_stopped;
+    int nbr_task_zombie;
+    double us;
+    double sy;
+    double ni;
+    double id;
+    double wa;
+    double hi;
+    double si;
+    double st;
+    double mem_total;
+    double mem_free;
+    double mem_used;
+    double mem_buff_cache;
+    double swap_total;
+    double swap_free;
+    double swap_used;
+    double swap_avail;
+}feature_upper_t;
+
 int dash_h(int argc, char **argv);
 #endif /* !TOP */
