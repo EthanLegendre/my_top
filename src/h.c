@@ -30,12 +30,12 @@ void print_dash_h(void)
     printf("exit on maximum iterations NUMBER\n\n");
 }
 
-int dash_h(char **argv)
+int dash_h(int argc, char **argv)
 {
-    if(argv[1] != NULL){
+    if(argc > 1){
         if (is_dash_h(argv[1])) {
             print_dash_h();
-            return 0;
+            exit(0);
         } else {
             return 84;
         }

@@ -57,5 +57,6 @@ int my_strncmp(const char *s1, const char *s2, int n);
 int my_char_is_alpha(char c);
 char **my_str_to_word_array_by_chars(char *str, char *chars);
 char **my_str_to_word_array(char *str);
+int get_content_proc(char *file);
 
 #endif /* !BIG_LIB */
