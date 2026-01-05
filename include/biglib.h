@@ -15,6 +15,7 @@
     #include <stdarg.h>
     #include <stdio.h>
     #include <time.h>
+    #include <string.h>
 
 int get_len_tab_int(int **tab);
 int get_len_tab_str(char **tab);
@@ -58,6 +59,9 @@ int my_strncmp(const char *s1, const char *s2, int n);
 int my_char_is_alpha(char c);
 char **my_str_to_word_array_by_chars(char *str, char *chars);
 char **my_str_to_word_array(char *str);
-int get_content_proc(char *file);
+char *get_content_proc(char *file);
+char *convert_int_to_str(int nb);
+int convert_str_to_int(char *str);
+int *get_time_by_sec(long n);
 
 #endif /* !BIG_LIB */

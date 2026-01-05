@@ -45,10 +45,17 @@ SRC_LIB = lib/my/array/get_len_array_int.c \
 	lib/my/char/my_char_is_alpha.c \
 	lib/my/str/my_str_to_word_array_by_chars.c \
 	lib/my/str/my_str_to_word_array.c \
-	lib/my/file/get_content_proc.c
+	lib/my/file/get_content_proc.c \
+	lib/my/time/get_time_by_sec.c \
+	lib/my/str/convert_int_to_str.c \
+	lib/my/str/convert_str_to_int.c
 
 SRC = src/h.c \
 	src/my_get_load_avg.c \
+	src/feature/fill_feature.c \
+	src/feature/get_date_time.c \
+	src/feature/get_uptime.c \
+	src/feature/print_feature_top.c \
 	src/main.c
 
 OBJ_LIB = $(SRC_LIB:.c=.o)

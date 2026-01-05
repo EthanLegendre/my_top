@@ -12,7 +12,7 @@
 
 typedef struct feature_upper {
     char *day_time;
-    char *power_time;
+    char *uptime;
     int number_user_log;
     double load_average1;
     double load_average2;
@@ -42,5 +42,8 @@ typedef struct feature_upper {
 
 int dash_h(int argc, char **argv);
 void get_date_time(feature_upper_t *feature_upper);
+void get_uptime(feature_upper_t *feature_upper);
+void fill_feature(feature_upper_t *feature_upper);
+void print_feature_top(feature_upper_t *feature_upper);
 
 #endif /* !TOP */
