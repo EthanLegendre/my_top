@@ -14,7 +14,7 @@ int get_content_proc(char *file)
     char *buffer = malloc(sizeof(char) * 256);
     char *final = malloc(sizeof(char) * 1000);
 
-    while(fgets(buffer , sizeof(buffer), f))
+    while (fgets(buffer, sizeof(buffer), f))
         strcat(final, buffer);
     printf("%s", final);
     return 0;
