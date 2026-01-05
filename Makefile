@@ -45,10 +45,12 @@ SRC_LIB = lib/my/array/get_len_array_int.c \
 	lib/my/char/my_char_is_alpha.c \
 	lib/my/str/my_str_to_word_array_by_chars.c \
 	lib/my/str/my_str_to_word_array.c \
-	src/h.c \
-	src/main.c \
+
+SRC = src/h.c \
+	src/main.c
 
 OBJ_LIB = $(SRC_LIB:.c=.o)
+OBJ = $(SRC:.c=.o)
 
 NAME_LIB = libbig.a
 
@@ -56,10 +58,12 @@ NAME_HEADER = biglib.h
 
 all: $(NAME_LIB)
 
-$(NAME_LIB): $(OBJ_LIB)
+$(NAME_LIB): $(OBJ_LIB) $(OBJ)
 	ar rc $(NAME_LIB) $(OBJ_LIB)
 	rm -f $(OBJ_LIB)
 	mv $(NAME_LIB) lib
+	$(CC) $(OBJ) -o my_top
+	rm -f $(OBJ)
 
 clean:
 	rm -f $(OBJ_LIB)
