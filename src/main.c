@@ -4,11 +4,12 @@
 ** File description:
 ** main.c
 */
+
 #include "../include/biglib.h"
 #include "../include/top.h"
 
-int main(int ac, char **av)
+int main(int argc, char **argv)
 {
-    dash_h(av[1]);
+    dash_h(argv[1]);
     return 84;    
 }
