@@ -10,6 +10,7 @@
 
 int main(int argc, char **argv)
 {
-    dash_h(argv[1]);
-    return 84;
+    dash_h(argv);
+    get_content_proc("/proc/loadavg");
+    return 0;
 }
