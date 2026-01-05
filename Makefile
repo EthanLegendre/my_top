@@ -64,6 +64,7 @@ $(NAME_LIB): $(OBJ_LIB) $(OBJ)
 	mv $(NAME_LIB) lib
 	$(CC) $(OBJ) -o my_top
 	rm -f $(OBJ)
+	rm lib/libbig.a
 
 clean:
 	rm -f $(OBJ_LIB)
