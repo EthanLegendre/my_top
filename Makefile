@@ -56,6 +56,8 @@ SRC = src/h.c \
 	src/feature/get_date_time.c \
 	src/feature/get_uptime.c \
 	src/feature/print_feature_top.c \
+	src/feature/get_nbr_user_log.c \
+	src/feature/get_load_avg.c \
 	src/main.c
 
 OBJ_LIB = $(SRC_LIB:.c=.o)
