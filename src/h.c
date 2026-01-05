@@ -32,10 +32,13 @@ void print_dash_h(void)
 
 int dash_h(char **argv)
 {
-    if (is_dash_h(argv[1])) {
-        print_dash_h();
-        return 0;
-    } else {
-        return 84;
+    if(argv[1] != NULL){
+        if (is_dash_h(argv[1])) {
+            print_dash_h();
+            return 0;
+        } else {
+            return 84;
+        }
     }
+    return 84;
 }
