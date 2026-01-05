@@ -65,6 +65,7 @@ $(NAME_LIB): $(OBJ_LIB) $(OBJ)
 
 clean:
 	rm -f $(OBJ_LIB)
+	rm -f $(OBJ)
 
 fclean: clean
 	rm -f $(NAME_LIB)
