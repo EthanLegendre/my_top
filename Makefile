@@ -63,7 +63,7 @@ all: $(NAME_LIB)
 $(NAME_LIB): $(OBJ_LIB) $(OBJ)
 	ar rc $(NAME_LIB) $(OBJ_LIB)
 	mv $(NAME_LIB) lib
-	$(CC) $(OBJ) -I include -Llib -lbig -o my_top
+	$(CC) $(OBJ) -I include -Llib -lbig -lncurses -o my_top
 	rm -f $(OBJ_LIB)
 	rm -f $(OBJ)
 	rm -f lib/libbig.a
