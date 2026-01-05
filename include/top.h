@@ -6,7 +6,7 @@
 */
 
 #ifndef TOP
-    #define BIG_LIB
+    #define TOP
 
-    int dash_h(char *arg);
+int dash_h(char *arg);
 #endif /* !TOP */

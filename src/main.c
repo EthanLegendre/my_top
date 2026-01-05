@@ -11,5 +11,5 @@
 int main(int argc, char **argv)
 {
     dash_h(argv[1]);
-    return 84;    
+    return 84;
 }

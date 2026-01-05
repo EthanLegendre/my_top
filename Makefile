@@ -44,7 +44,9 @@ SRC_LIB = lib/my/array/get_len_array_int.c \
 	lib/my/str/my_strncmp.c \
 	lib/my/char/my_char_is_alpha.c \
 	lib/my/str/my_str_to_word_array_by_chars.c \
-	lib/my/str/my_str_to_word_array.c
+	lib/my/str/my_str_to_word_array.c \
+	src/h.c \
+	src/main.c \
 
 OBJ_LIB = $(SRC_LIB:.c=.o)
 

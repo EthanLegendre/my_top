@@ -7,5 +7,5 @@
 
 int dash_h(char *arg)
 {
-    
+    return 0;
 }
