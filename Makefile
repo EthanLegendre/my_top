@@ -60,8 +60,11 @@ all: $(NAME_LIB)
 
 $(NAME_LIB): $(OBJ_LIB) $(OBJ)
 	ar rc $(NAME_LIB) $(OBJ_LIB)
-	$(CC) $(OBJ) -I include -Llib -lbig -o my_top
 	mv $(NAME_LIB) lib
+	$(CC) $(OBJ) -I include -Llib -lbig -o my_top
+	rm -f $(OBJ_LIB)
+	rm -f $(OBJ)
+	rm -f lib/libbig.a
 
 clean:
 	rm -f $(OBJ_LIB)

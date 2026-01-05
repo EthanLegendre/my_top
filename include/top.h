@@ -7,6 +7,7 @@
 
 #ifndef TOP
     #define TOP
+    #include "../include/biglib.h"
 
 int dash_h(char *arg);
 #endif /* !TOP */
