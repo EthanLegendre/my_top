@@ -9,14 +9,15 @@
     #define TOP
     #include "../include/biglib.h"
     #include <ncurses.h>
+    #include <utime.h>
 
 typedef struct feature_upper {
     char *day_time;
     char *uptime;
     int number_user_log;
-    double load_average1;
-    double load_average2;
-    double load_average3;
+    float load_average1;
+    float load_average2;
+    float load_average3;
     int nbr_task_total;
     int nrb_task_running;
     int nbr_task_sleeping;
@@ -45,5 +46,7 @@ void get_date_time(feature_upper_t *feature_upper);
 void get_uptime(feature_upper_t *feature_upper);
 void fill_feature(feature_upper_t *feature_upper);
 void print_feature_top(feature_upper_t *feature_upper);
+void get_nbr_user_log(feature_upper_t *feature_upper);
+void get_load_avg(feature_upper_t *feature_upper);
 
 #endif /* !TOP */
