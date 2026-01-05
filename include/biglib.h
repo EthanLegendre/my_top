@@ -14,6 +14,7 @@
     #include <dirent.h>
     #include <stdarg.h>
     #include <stdio.h>
+    #include <time.h>
 
 int get_len_tab_int(int **tab);
 int get_len_tab_str(char **tab);

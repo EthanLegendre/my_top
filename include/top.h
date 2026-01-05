@@ -41,4 +41,6 @@ typedef struct feature_upper {
 }feature_upper_t;
 
 int dash_h(int argc, char **argv);
+void get_date_time(feature_upper_t *feature_upper);
+
 #endif /* !TOP */
