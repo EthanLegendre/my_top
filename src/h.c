@@ -32,7 +32,7 @@ void print_dash_h(void)
 
 int dash_h(int argc, char **argv)
 {
-    if(argc > 1){
+    if (argc > 1){
         if (is_dash_h(argv[1])) {
             print_dash_h();
             exit(0);

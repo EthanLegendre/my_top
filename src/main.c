@@ -28,8 +28,8 @@
 int main(int argc, char **argv)
 {
     feature_upper_t *feature_upper;
-    dash_h(argc ,argv);
+
+    dash_h(argc, argv);
     get_content_proc("/proc/loadavg");
-    manage_screen();
     return 0;
 }
