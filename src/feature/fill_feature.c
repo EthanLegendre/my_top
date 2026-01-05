@@ -1,0 +1,13 @@
+/*
+** EPITECH PROJECT, 2026
+** fill_feature
+** File description:
+** fill_feature
+*/
+
+#include "../../include/top.h"
+
+void fill_feature(feature_upper_t *feature_upper)
+{
+    
+}
