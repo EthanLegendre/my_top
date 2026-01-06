@@ -27,10 +27,11 @@
 
 int main(int argc, char **argv)
 {
-    feature_upper_t *feature_upper;
+    feature_upper_t *feature_upper = init_feature();
 
     dash_h(argc, argv);
-    fill_feature(&feature_upper);
-    print_feature_top(&feature_upper);
+    fill_feature(feature_upper);
+    print_feature_top(feature_upper);
+    print_feature_top_2(feature_upper);
     return 0;
 }
