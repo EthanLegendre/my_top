@@ -8,30 +8,22 @@
 #include "../include/biglib.h"
 #include "../include/top.h"
 
-/*int manage_screen(void)
+int check_delay(int argc, char **argv)
 {
-    initscr();
-    int i = 1;
-    char *caca;
-    printw("Caca\n");
-
-    while(i){
-        refresh();
-        int entry = getstr(caca);
-        if (!my_strcmp(caca, "exit"))
-            i = 0;
-        printw("\n%s\n", caca);
+    for (int i = 0; i < argc; i++){
+        if (!strcmp(argv[i], "-d"))
+            return atoi(argv[i + 1]);
     }
-
-}*/
+    return 3;
+}
 
 int main(int argc, char **argv)
 {
     feature_upper_t *feature_upper = init_feature();
+    int delay = check_delay(argc, argv);
 
     dash_h(argc, argv);
     fill_feature(feature_upper);
-    print_feature_top(feature_upper);
-    print_feature_top_2(feature_upper);
+    manage_screen(feature_upper, delay);
     return 0;
 }

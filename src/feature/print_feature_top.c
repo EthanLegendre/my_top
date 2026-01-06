@@ -9,7 +9,7 @@
 
 void print_feature_top(feature_upper_t *feature_upper)
 {
-    printf("top - %s up  %s,  %d user,  load average: %.2f, %.2f, %.2f\n",
+    printw("top - %s up  %s,  %d user,  load average: %.2f, %.2f, %.2f\n",
         feature_upper->day_time,
         feature_upper->uptime,
         feature_upper->number_user_log,
@@ -20,12 +20,25 @@ void print_feature_top(feature_upper_t *feature_upper)
 
 void print_feature_top_2(feature_upper_t *feature_upper)
 {
-    printf("Tasks: %d total,   %d running, "
-        "%d sleeping,  %d stopped,   %d zombie\n",
-        feature_upper->nbr_task_total,
-        feature_upper->nrb_task_running,
-        feature_upper->nbr_task_sleeping,
-        feature_upper->nrb_task_stopped,
-        feature_upper->nbr_task_zombie
-    );
+    printw("Task: ");
+    attron(A_BOLD);
+    printw("%d", feature_upper->nbr_task_total);
+    attroff(A_BOLD);
+    printw(" total,   ");
+    attron(A_BOLD);
+    printw("%d", feature_upper->nrb_task_running);
+    attroff(A_BOLD);
+    printw(" running,  ");
+    attron(A_BOLD);
+    printw("%d", feature_upper->nbr_task_sleeping);
+    attroff(A_BOLD);
+    printw(" sleeping,  ");
+    attron(A_BOLD);
+    printw("%d", feature_upper->nrb_task_stopped);
+    attroff(A_BOLD);
+    printw(" stopped,  ");
+    attron(A_BOLD);
+    printw("%d", feature_upper->nbr_task_zombie);
+    attroff(A_BOLD);
+    printw(" zombie\n");
 }

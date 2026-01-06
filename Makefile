@@ -60,6 +60,7 @@ SRC = src/h.c \
 	src/feature/get_load_avg.c \
 	src/feature/get_task.c \
 	src/feature/init_feature_top.c \
+	src/screen/manage_screen.c \
 	src/main.c
 
 OBJ_LIB = $(SRC_LIB:.c=.o)
