@@ -58,6 +58,8 @@ SRC = src/h.c \
 	src/feature/print_feature_top.c \
 	src/feature/get_nbr_user_log.c \
 	src/feature/get_load_avg.c \
+	src/feature/get_task.c \
+	src/feature/init_feature_top.c \
 	src/main.c
 
 OBJ_LIB = $(SRC_LIB:.c=.o)
