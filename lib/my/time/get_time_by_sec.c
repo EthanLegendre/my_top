@@ -7,7 +7,8 @@
 
 #include "../../../include/top.h"
 
-int *get_time_by_sec(long n) {
+int *get_time_by_sec(long n)
+{
     int hour = 0;
     int min = 0;
     int *time = malloc(sizeof(int) * 3);

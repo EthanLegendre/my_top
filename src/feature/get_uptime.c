@@ -9,7 +9,8 @@
 
 void get_uptime(feature_upper_t *feature_upper)
 {
-    char **uptime_file = my_str_to_word_array_by_chars(get_content_proc("/proc/uptime"), " .");
+    char **uptime_file =
+        my_str_to_word_array_by_chars(get_content_proc("/proc/uptime"), " .");
     char *final = malloc(sizeof(char) * 20);
     int *hour_min = get_time_by_sec(atoi(uptime_file[0]));
 

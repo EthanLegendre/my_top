@@ -15,7 +15,7 @@ void get_nbr_user_log(feature_upper_t *feature_upper)
 
     setutent();
     ut = getutent();
-    while(ut != NULL){
+    while (ut != NULL){
         if (ut->ut_type == USER_PROCESS)
             nbr_log++;
         ut = getutent();

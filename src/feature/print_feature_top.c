@@ -20,7 +20,8 @@ void print_feature_top(feature_upper_t *feature_upper)
 
 void print_feature_top_2(feature_upper_t *feature_upper)
 {
-    printf("Tasks: %d total,   %d running, %d sleeping,  %d stopped,   %d zombie\n",
+    printf("Tasks: %d total,   %d running, "
+        "%d sleeping,  %d stopped,   %d zombie\n",
         feature_upper->nbr_task_total,
         feature_upper->nrb_task_running,
         feature_upper->nbr_task_sleeping,
