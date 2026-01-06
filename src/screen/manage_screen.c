@@ -7,6 +7,13 @@
 
 #include "../../include/top.h"
 
+void init_colors(void)
+{
+    start_color();
+    use_default_colors();
+    init_pair(1, COLOR_BLACK, COLOR_WHITE);
+}
+
 void manage_screen(feature_upper_t *feature_upper, int delay)
 {
     int show = true;
@@ -15,6 +22,7 @@ void manage_screen(feature_upper_t *feature_upper, int delay)
 
     initscr();
     timeout(delay * 1000);
+    init_colors();
     while (show){
         clear();
         print_feature_top(feature_upper);

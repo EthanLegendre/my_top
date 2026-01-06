@@ -18,6 +18,13 @@ void print_feature_top(feature_upper_t *feature_upper)
         feature_upper->load_average3);
 }
 
+void print_line_white(void)
+{
+    attron(COLOR_PAIR(1));
+    printw("%-*s\n", COLS,"    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND");
+    attroff(COLOR_PAIR(1));
+}
+
 void print_feature_top_2(feature_upper_t *feature_upper)
 {
     printw("Task: ");
@@ -40,5 +47,6 @@ void print_feature_top_2(feature_upper_t *feature_upper)
     attron(A_BOLD);
     printw("%d", feature_upper->nbr_task_zombie);
     attroff(A_BOLD);
-    printw(" zombie\n");
+    printw(" zombie\n\n");
+    print_line_white();
 }
