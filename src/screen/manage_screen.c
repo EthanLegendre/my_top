@@ -14,16 +14,17 @@ void init_colors(void)
     init_pair(1, COLOR_BLACK, COLOR_WHITE);
 }
 
-void manage_screen(feature_upper_t *feature_upper, int delay)
+void manage_screen(feature_upper_t *feature_upper, int delay, int frame)
 {
     int show = true;
     int status_entry;
     char entry[200];
+    int i = 0;
 
     initscr();
     timeout(delay * 1000);
     init_colors();
-    while (show){
+    while (i < frame){
         clear();
         print_feature_top(feature_upper);
         print_feature_top_2(feature_upper);
@@ -33,6 +34,7 @@ void manage_screen(feature_upper_t *feature_upper, int delay)
                 show = false;
         fill_feature(feature_upper);
         refresh();
+        i++;
     }
     endwin();
 }
