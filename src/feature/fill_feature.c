@@ -9,6 +9,7 @@
 
 void fill_feature(feature_upper_t *feature_upper)
 {
+    get_task_state(feature_upper);
     get_date_time(feature_upper);
     get_uptime(feature_upper);
     get_nbr_user_log(feature_upper);
