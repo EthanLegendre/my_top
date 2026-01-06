@@ -8,13 +8,13 @@
 #include "../../../include/top.h"
 
 int *get_time_by_sec(long n) {
-    int hour = -1;
+    int hour = 0;
     int min = 0;
     int *time = malloc(sizeof(int) * 3);
 
     while (n >= 3600){
         hour += 1;
-        n -= 3200;
+        n -= 3600;
     }
     while (n >= 60){
         min += 1;
