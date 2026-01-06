@@ -29,6 +29,8 @@ void check_task_state(char *file_proc, int *task_state)
     if (content_file[i + 1][0] == 'T' ||
         content_file[i + 1][0] == 't')
         task_state[3]++;
+    for (int i = 0; content_file[i]; i++)
+        free(content_file[i]);
 }
 
 void get_task_state(feature_upper_t *feature_upper)
