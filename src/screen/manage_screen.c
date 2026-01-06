@@ -24,7 +24,7 @@ void manage_screen(feature_upper_t *feature_upper, int delay, int frame)
     initscr();
     timeout(delay * 1000);
     init_colors();
-    while (i != frame){
+    while (i != frame && show){
         clear();
         print_feature_top(feature_upper);
         print_feature_top_2(feature_upper);
