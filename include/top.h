@@ -51,6 +51,6 @@ void get_nbr_user_log(feature_upper_t *feature_upper);
 void get_load_avg(feature_upper_t *feature_upper);
 void print_feature_top_2(feature_upper_t *feature_upper);
 void get_task_state(feature_upper_t *feature_upper);
-void manage_screen(feature_upper_t *feature_upper, int delay);
+void manage_screen(feature_upper_t *feature_upper, int delay, int frame);
 
 #endif /* !TOP */

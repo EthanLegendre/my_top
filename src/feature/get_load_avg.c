@@ -15,4 +15,7 @@ void get_load_avg(feature_upper_t *feature_upper)
     feature_upper->load_average1 = atof(content_file[0]);
     feature_upper->load_average2 = atof(content_file[1]);
     feature_upper->load_average3 = atof(content_file[2]);
+    for (int i = 0; content_file[i]; i++)
+        free(content_file[i]);
+    free(content_file);
 }

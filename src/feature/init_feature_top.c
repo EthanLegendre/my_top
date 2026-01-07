@@ -28,7 +28,7 @@ feature_upper_t *init_feature(void)
     feature_upper_t *feature_upper = malloc(sizeof(feature_upper_t));
 
     init_feature_2(feature_upper);
-    feature_upper->day_time = "";
+    feature_upper->day_time = malloc(sizeof(char) * 9);
     feature_upper->uptime = "";
     feature_upper->load_average1 = 0.00;
     feature_upper->load_average2 = 0.00;

@@ -25,6 +25,7 @@ void get_date_time(feature_upper_t *feature_upper)
     time_t timestamp;
 
     time(&timestamp);
-    feature_upper->day_time = malloc(sizeof(char) * 9);
-    feature_upper->day_time = format_date(ctime(&timestamp));
+    char *new_format = format_date(ctime(&timestamp));
+    free(feature_upper->day_time);
+    feature_upper->day_time = new_format;
 }
