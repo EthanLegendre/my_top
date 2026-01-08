@@ -23,9 +23,10 @@ char *format_date(char *date)
 void get_date_time(feature_upper_t *feature_upper)
 {
     time_t timestamp;
+    char *new_format;
 
     time(&timestamp);
-    char *new_format = format_date(ctime(&timestamp));
+    new_format = format_date(ctime(&timestamp));
     free(feature_upper->day_time);
     feature_upper->day_time = new_format;
 }

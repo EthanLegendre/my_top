@@ -14,6 +14,15 @@ void init_colors(void)
     init_pair(1, COLOR_BLACK, COLOR_WHITE);
 }
 
+int event(char *entry)
+{
+    int show = true;
+
+    if (!my_strcmp(entry, "exit"))
+        show = false;
+    return (show);
+}
+
 void manage_screen(feature_upper_t *feature_upper, int delay, int frame)
 {
     int show = true;
@@ -30,8 +39,7 @@ void manage_screen(feature_upper_t *feature_upper, int delay, int frame)
         print_feature_top_2(feature_upper);
         status_entry = getstr(entry);
         if (status_entry != ERR)
-            if (!my_strcmp(entry, "exit"))
-                show = false;
+            show = event(entry);
         fill_feature(feature_upper);
         refresh();
         i++;
