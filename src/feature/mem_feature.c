@@ -54,5 +54,7 @@ void mem_features(feature_upper_t *feature_upper)
 
     printf("%s\n", meminfo);
     mib_feature(feature_upper, array);
+    free(array);
+    free(meminfo);
 }
 //17757.6
