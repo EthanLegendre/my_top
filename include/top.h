@@ -10,6 +10,7 @@
     #include "../include/biglib.h"
     #include <ncurses.h>
     #include <utime.h>
+    #define VALUE 1000000
 
 typedef struct feature_upper {
     char *day_time;
@@ -48,6 +49,7 @@ void get_uptime(feature_upper_t *feature_upper);
 void fill_feature(feature_upper_t *feature_upper);
 void print_feature_top(feature_upper_t *feature_upper);
 void get_nbr_user_log(feature_upper_t *feature_upper);
+void mem_features(feature_upper_t *feature_upper);
 void get_load_avg(feature_upper_t *feature_upper);
 void print_feature_top_2(feature_upper_t *feature_upper);
 void get_task_state(feature_upper_t *feature_upper);
