@@ -61,7 +61,10 @@ SRC = src/h.c \
 	src/feature/get_task.c \
 	src/feature/init_feature_top.c \
 	src/screen/manage_screen.c \
-	src/main.c
+	src/main.c \
+	src/feature/mem_feature.c \
+	src/str_to_world_array.c \
+	src/feature/feature_cpu.c
 
 OBJ_LIB = $(SRC_LIB:.c=.o)
 OBJ = $(SRC:.c=.o)
@@ -75,10 +78,8 @@ all: $(NAME_LIB)
 $(NAME_LIB): $(OBJ_LIB) $(OBJ)
 	ar rc $(NAME_LIB) $(OBJ_LIB)
 	mv $(NAME_LIB) lib
-	$(CC) $(OBJ) -I include -Llib -lbig -lncurses -o my_top
-	rm -f $(OBJ_LIB)
-	rm -f $(OBJ)
-	rm -f lib/libbig.a
+	$(CC) $(OBJ) -I include -Llib -lbig -lncurses -o my_top -g
+
 
 clean:
 	rm -f $(OBJ_LIB)

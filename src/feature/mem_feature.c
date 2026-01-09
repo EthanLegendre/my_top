@@ -7,18 +7,10 @@
 #include "../../include/top.h"
 #include "../../include/biglib.h"
 
-void cpu(feature_upper_t *feature_upper)
-{
-    char *cpu = get_content_proc("/proc/stat");
-
-    printf("%s\n", cpu);
-}
-
 float value_extractor(char **array, int loc, int subloc)
 {
-    char **data = my_str_to_word_array_by_chars(array[loc], "  ");
+    char **data = my_str_to_word_array(array[loc]);
     float free_mem = atof(data[subloc]);
-
 
     free_mem /= 100;
     free(data);
@@ -57,5 +49,6 @@ void mem_features(feature_upper_t *feature_upper)
     mib_swap(feature_upper, array);
     free(array);
     free(meminfo);
+    cpu(feature_upper);
 }
 //17757.6

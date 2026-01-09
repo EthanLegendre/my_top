@@ -10,7 +10,15 @@
     #include "../include/biglib.h"
     #include <ncurses.h>
     #include <utime.h>
-    #define VALUE 1000000
+    #define VALUE 1000007
+    #define USER 1
+    #define NICE 2
+    #define SYSTEM 3
+    #define IDLE 4
+    #define IOWAIT 5
+    #define IRQ 6
+    #define SOFTIRQ 7
+
 
 typedef struct feature_upper {
     char *day_time;
@@ -24,27 +32,29 @@ typedef struct feature_upper {
     int nbr_task_sleeping;
     int nrb_task_stopped;
     int nbr_task_zombie;
-    double us;
-    double sy;
-    double ni;
-    double id;
-    double wa;
-    double hi;
-    double si;
-    double st;
-    double mem_total;
-    double mem_free;
-    double mem_used;
-    double mem_buff_cache;
-    double swap_total;
-    double swap_free;
-    double swap_used;
-    double swap_avail;
+    float us;
+    float sy;
+    float ni;
+    float id;
+    float wa;
+    float hi;
+    float si;
+    float st;
+    float mem_total;
+    float mem_free;
+    float mem_used;
+    float mem_buff_cache;
+    float swap_total;
+    float swap_free;
+    float swap_used;
+    float swap_avail;
 }feature_upper_t;
 
 feature_upper_t *init_feature(void);
 int dash_h(int argc, char **argv);
 void get_date_time(feature_upper_t *feature_upper);
+char **stoa(char *str, char sep);
+void cpu(feature_upper_t *feature_upper);
 void get_uptime(feature_upper_t *feature_upper);
 void fill_feature(feature_upper_t *feature_upper);
 void print_feature_top(feature_upper_t *feature_upper);
