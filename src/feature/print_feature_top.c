@@ -105,6 +105,27 @@ void print_feature_top_4(feature_upper_t *feature_upper)
     attron(A_BOLD);
     printw("%.1f", feature_upper->mem_buff_cache);
     attroff(A_BOLD);
-    printw(" buff/cache\n\n");
+    printw(" buff/cache\n");
+}
+
+void print_feature_top_5(feature_upper_t *feature_upper)
+{
+    printw("MiB Swap :  ");
+    attron(A_BOLD);
+    printw("%.1f", feature_upper->swap_total);
+    attroff(A_BOLD);
+    printw(" total,   ");
+    attron(A_BOLD);
+    printw("%.1f", feature_upper->swap_free);
+    attroff(A_BOLD);
+    printw(" free,  ");
+    attron(A_BOLD);
+    printw("%.1f", feature_upper->swap_used);
+    attroff(A_BOLD);
+    printw(" used,  ");
+    attron(A_BOLD);
+    printw("%.1f", feature_upper->swap_avail);
+    attroff(A_BOLD);
+    printw(" avail Mem\n\n");
     print_line_white();
 }
