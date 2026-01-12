@@ -81,8 +81,9 @@ void get_task_state(feature_upper_t *feature_upper);
 void manage_screen(feature_upper_t *feature_upper, int delay, int frame);
 void print_feature_top_4(feature_upper_t *feature_upper);
 void print_feature_top_3(feature_upper_t *feature_upper);
-
+void print_feature_top_5(feature_upper_t *feature_upper);
 process_t *init_process_tab(feature_upper_t *feature_upper);
+void cpu(feature_upper_t *feature_upper);
 void fill_all_process(feature_upper_t *feature_upper,
     process_t *process);
 void fill_process(char *path1, char *path2, process_t *process);
