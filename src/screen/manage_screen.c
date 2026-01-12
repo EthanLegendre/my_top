@@ -20,6 +20,7 @@ void call_function_print(feature_upper_t *feature_upper)
     print_feature_top_2(feature_upper);
     print_feature_top_3(feature_upper);
     print_feature_top_4(feature_upper);
+    print_feature_top_5(feature_upper);
     print_process(feature_upper);
 }
 

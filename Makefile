@@ -58,7 +58,9 @@ SRC_FEATURE = src/feature/fill_feature.c \
 	src/feature/get_load_avg.c \
 	src/feature/get_task.c \
 	src/feature/init_feature_top.c \
-	src/feature/free_feature.c
+	src/feature/free_feature.c \
+	src/feature/feature_cpu.c \
+	src/feature/mem_feature.c \
 
 SRC_PROCESS = src/process/init_process_tab.c \
 	src/process/fill_process.c \
@@ -69,7 +71,8 @@ SRC_PROCESS = src/process/init_process_tab.c \
 SRC_SCREEN = src/screen/manage_screen.c
 
 SRC_MAIN = src/main.c \
-	src/h.c
+	src/h.c \
+	src/str_to_world_array.c
 
 OBJ_LIB = $(SRC_LIB:.c=.o)
 OBJ_FEATURE = $(SRC_FEATURE:.c=.o)
@@ -80,6 +83,8 @@ OBJ_MAIN = $(SRC_MAIN:.c=.o)
 
 NAME_LIB = libbig.a
 
+CFLAGS = -g
+
 NAME_HEADER = biglib.h
 
 all: $(NAME_LIB)
@@ -87,7 +92,7 @@ all: $(NAME_LIB)
 $(NAME_LIB): $(OBJ_LIB) $(OBJ_FEATURE) $(OBJ_PROCESS) $(OBJ_SCREEN) $(OBJ_MAIN)
 	ar rc $(NAME_LIB) $(OBJ_LIB)
 	mv $(NAME_LIB) lib
-	$(CC) $(OBJ_FEATURE) $(OBJ_PROCESS) $(OBJ_SCREEN) $(OBJ_MAIN) -I include -Llib -lbig -lncurses -o my_top
+	$(CC) $(OBJ_FEATURE) $(OBJ_PROCESS) $(OBJ_SCREEN) $(OBJ_MAIN) $(CFLAGS) -I include -Llib -lbig -lncurses -o my_top
 
 clean:
 	rm -f $(OBJ_LIB)
