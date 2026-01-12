@@ -50,6 +50,21 @@ typedef struct feature_upper {
     float swap_avail;
 }feature_upper_t;
 
+typedef struct process {
+    int pid;
+    char *user;
+    int priority;
+    int nice_value;
+    char *virtual_mem_size;
+    long resident;
+    long shared;
+    char state;
+    float cpu_usage;
+    float mem_usage;
+    char *time_up;
+    char *name_cmd;
+} process_t;
+
 feature_upper_t *init_feature(void);
 int dash_h(int argc, char **argv);
 void get_date_time(feature_upper_t *feature_upper);
@@ -64,5 +79,15 @@ void get_load_avg(feature_upper_t *feature_upper);
 void print_feature_top_2(feature_upper_t *feature_upper);
 void get_task_state(feature_upper_t *feature_upper);
 void manage_screen(feature_upper_t *feature_upper, int delay, int frame);
+void print_feature_top_4(feature_upper_t *feature_upper);
+void print_feature_top_3(feature_upper_t *feature_upper);
 
+process_t *init_process_tab(feature_upper_t *feature_upper);
+void fill_all_process(feature_upper_t *feature_upper,
+    process_t *process);
+void fill_process(char *path1, char *path2, process_t *process);
+void print_process(feature_upper_t *feature_upper);
+void sort_process(feature_upper_t *feature_upper, process_t *process);
+void free_process(process_t *process);
+void free_feature(feature_upper_t *feature_upper);
 #endif /* !TOP */

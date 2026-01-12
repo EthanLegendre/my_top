@@ -12,25 +12,23 @@
 
 void check_task_state(char *file_proc, int *task_state)
 {
-    char **content_file =
-        my_str_to_word_array_by_chars(get_content_proc(file_proc), " ");
+    char *content_file = get_content_proc(file_proc);
+    char state;
     int i = 0;
 
-    for (; content_file[i][0] != '('; i++){
-    }
-    if (content_file[i + 1][0] == 'R')
+    sscanf(content_file, "%*d (%*[^)]) %c", &state);
+    if (state == 'R')
         task_state[0]++;
-    if (content_file[i + 1][0] == 'S' ||
-        content_file[i + 1][0] == 'D' ||
-        content_file[i + 1][0] == 'I')
+    if (state == 'S' ||
+        state == 'D' ||
+        state == 'I')
         task_state[1]++;
-    if (content_file[i + 1][0] == 'Z')
+    if (state == 'Z')
         task_state[2]++;
-    if (content_file[i + 1][0] == 'T' ||
-        content_file[i + 1][0] == 't')
+    if (state == 'T' ||
+        state == 't')
         task_state[3]++;
-    for (int i = 0; content_file[i]; i++)
-        free(content_file[i]);
+    free(content_file);
 }
 
 void get_task_state(feature_upper_t *feature_upper)

@@ -50,9 +50,7 @@ SRC_LIB = lib/my/array/get_len_array_int.c \
 	lib/my/str/convert_int_to_str.c \
 	lib/my/str/convert_str_to_int.c
 
-SRC = src/h.c \
-	src/my_get_load_avg.c \
-	src/feature/fill_feature.c \
+SRC_FEATURE = src/feature/fill_feature.c \
 	src/feature/get_date_time.c \
 	src/feature/get_uptime.c \
 	src/feature/print_feature_top.c \
@@ -60,14 +58,25 @@ SRC = src/h.c \
 	src/feature/get_load_avg.c \
 	src/feature/get_task.c \
 	src/feature/init_feature_top.c \
-	src/screen/manage_screen.c \
-	src/main.c \
-	src/feature/mem_feature.c \
-	src/str_to_world_array.c \
-	src/feature/feature_cpu.c
+	src/feature/free_feature.c
+
+SRC_PROCESS = src/process/init_process_tab.c \
+	src/process/fill_process.c \
+	src/process/print_process.c \
+	src/process/sort_process.c \
+	src/process/free_process.c
+
+SRC_SCREEN = src/screen/manage_screen.c
+
+SRC_MAIN = src/main.c \
+	src/h.c
 
 OBJ_LIB = $(SRC_LIB:.c=.o)
-OBJ = $(SRC:.c=.o)
+OBJ_FEATURE = $(SRC_FEATURE:.c=.o)
+OBJ_PROCESS = $(SRC_PROCESS:.c=.o)
+OBJ_SCREEN = $(SRC_SCREEN:.c=.o)
+OBJ_MAIN = $(SRC_MAIN:.c=.o)
+
 
 NAME_LIB = libbig.a
 
@@ -75,11 +84,11 @@ NAME_HEADER = biglib.h
 
 all: $(NAME_LIB)
 
-$(NAME_LIB): $(OBJ_LIB) $(OBJ)
+$(NAME_LIB): $(OBJ_LIB) $(OBJ_FEATURE) $(OBJ_PROCESS) $(OBJ_SCREEN) $(OBJ_MAIN)
 	ar rc $(NAME_LIB) $(OBJ_LIB)
 	mv $(NAME_LIB) lib
-	$(CC) $(OBJ) -I include -Llib -lbig -lncurses -o my_top -g
-
+	$(CC) $(OBJ_FEATURE) $(OBJ_PROCESS) $(OBJ_SCREEN) $(OBJ_MAIN) -I include -Llib -lbig -lncurses -o my_top
+	rm -f $(OBJ_LIB) $(OBJ_FEATURE) $(OBJ_PROCESS) $(OBJ_SCREEN) $(OBJ_MAIN)
 
 clean:
 	rm -f $(OBJ_LIB)
