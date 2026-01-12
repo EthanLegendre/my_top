@@ -9,18 +9,8 @@
 
 void init_feature_2(feature_upper_t *feature_upper)
 {
-    feature_upper->us = 0.00;
-    feature_upper->sy = 0.00;
-    feature_upper->ni = 0.00;
-    feature_upper->id = 0.00;
-    feature_upper->wa = 0.00;
-    feature_upper->hi = 0.00;
-    feature_upper->si = 0.00;
-    feature_upper->st = 0.00;
-    feature_upper->mem_total = 0.00;
-    feature_upper->mem_free = 0.00;
-    feature_upper->mem_used = 0.00;
-    feature_upper->swap_avail = 0.00;
+    cpu(feature_upper);
+    mem_features(feature_upper);
 }
 
 feature_upper_t *init_feature(void)
