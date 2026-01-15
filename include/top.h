@@ -18,7 +18,7 @@
     #define IOWAIT 5
     #define IRQ 6
     #define SOFTIRQ 7
-
+    #include <string.h>
 
 typedef struct feature_upper {
     char *day_time;
@@ -65,6 +65,18 @@ typedef struct process {
     char *name_cmd;
 } process_t;
 
+typedef struct cpu_time {
+    unsigned long user;
+    unsigned long nice;
+    unsigned long system;
+    unsigned long idle;
+    unsigned long iowait;
+    unsigned long irq;
+    unsigned long softirq;
+    unsigned long steal;
+}cpu_time_t;
+
+
 feature_upper_t *init_feature(void);
 int dash_h(int argc, char **argv);
 void get_date_time(feature_upper_t *feature_upper);
@@ -90,5 +102,6 @@ void fill_process(char *path1, char *path2, process_t *process);
 void print_process(feature_upper_t *feature_upper);
 void sort_process(feature_upper_t *feature_upper, process_t *process);
 void free_process(process_t *process);
+void get_cpu(feature_upper_t *feature_upper);
 void free_feature(feature_upper_t *feature_upper);
 #endif /* !TOP */

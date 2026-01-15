@@ -63,5 +63,7 @@ char *get_content_proc(char *file);
 char *convert_int_to_str(int nb);
 int convert_str_to_int(char *str);
 int *get_time_by_sec(long n);
+void free_word_array(char **arr);
+float convert_kb_to_mb(float kb);
 
 #endif /* !BIG_LIB */
