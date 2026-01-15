@@ -35,6 +35,9 @@ static char *good_format_date(int time_n)
     char *out = malloc(32);
 
     if (time_tab[0] > 0)
+        snprintf(out, 32, "%d day, %d:%02d", time_tab[0],
+            time_tab[1], time_tab[2]);
+    if (time_tab[0] > 1)
         snprintf(out, 32, "%d days, %d:%02d", time_tab[0],
             time_tab[1], time_tab[2]);
     if (time_tab[1] > 0)
