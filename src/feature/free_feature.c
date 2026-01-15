@@ -10,5 +10,6 @@
 void free_feature(feature_upper_t *feature_upper)
 {
     free(feature_upper->day_time);
-    free(feature_upper->uptime);
+    if (feature_upper->uptime)
+        free(feature_upper->uptime);
 }

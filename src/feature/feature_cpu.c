@@ -4,6 +4,8 @@
 ** File description:
 ** feature_cpu.c
 */
+
+/*
 #include "../../include/top.h"
 #include "../../include/biglib.h"
 
@@ -22,6 +24,8 @@ float cpu_use(char **array2, char **array)
     }
     sum_use -= sum_use2;
     cpu = (idle * 100) / sum_use;
+    free_word_array(use);
+    free_word_array(use2);
     return cpu;
 }
 
@@ -40,6 +44,8 @@ float cpu_nice(char **array2, char **array)
     }
     sum_use -= sum_use2;
     cpu = (idle * 100) / sum_use;
+    free_word_array(use);
+    free_word_array(use2);
     return cpu;
 }
 
@@ -60,6 +66,8 @@ static float cpu_sys(char **array2, char **array)
     cpu = (idle * 100) / sum_use;
     if (cpu == -0)
         cpu = 0;
+    free_word_array(use);
+    free_word_array(use2);
     return cpu;
 }
 
@@ -80,6 +88,8 @@ static float cpu_idle(char **array2, char **array)
     cpu = (idle * 100) / sum_use;
     if (cpu == -0)
         cpu = 0;
+    free_word_array(use);
+    free_word_array(use2);
     return cpu;
 }
 
@@ -100,6 +110,8 @@ static float cpu_wait(char **array2, char **array)
     cpu = (idle * 100) / sum_use;
     if (cpu == -0)
         cpu = 0;
+    free_word_array(use);
+    free_word_array(use2);
     return cpu;
 }
 
@@ -120,6 +132,8 @@ static float cpu_st(char **array2, char **array)
     cpu = (idle * 100) / sum_use;
     if (cpu == -0)
         cpu = 0;
+    free_word_array(use);
+    free_word_array(use2);
     return cpu;
 }
 
@@ -140,15 +154,21 @@ static float cpu_si(char **array2, char **array)
     cpu = (idle * 100) / sum_use;
     if (cpu == -0)
         cpu = 0;
+    free_word_array(use);
+    free_word_array(use2);
     return cpu;
 }
 
 void cpu(feature_upper_t *feature_upper)
 {
     char *cpu = get_content_proc("/proc/stat");
+    if (!cpu)
+        return;
     char **array = stoa(cpu, '\n');
     int st = sleep(1);
     char *cpu_2 = get_content_proc("/proc/stat");
+    if (!cpu_2)
+        return;
     char **array_2 = stoa(cpu_2, '\n');
 
     feature_upper->us = cpu_use(array_2, array);
@@ -160,4 +180,8 @@ void cpu(feature_upper_t *feature_upper)
     st = cpu_st(array_2, array);
     feature_upper->st = st;
     feature_upper->hi = st - feature_upper->si;
-}
+    free_word_array(array);
+    free_word_array(array_2);
+    free(cpu);
+    free(cpu_2);
+}*/
