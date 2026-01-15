@@ -33,10 +33,10 @@ int main(int argc, char **argv)
     int frame = check_frame(argc, argv);
     process_t *process;
 
+    dash_h(argc, argv);
     feature_upper = init_feature();
     fill_feature(feature_upper);
     process = init_process_tab(feature_upper);
-    dash_h(argc, argv);
     fill_all_process(feature_upper, process);
     manage_screen(feature_upper, delay, frame);
     return 0;
