@@ -33,23 +33,19 @@ int count_tab_word_by_chars(char *str, char *chars)
 
 void end_word(char **word_array, int *k, int *j)
 {
-    if (k > 0){
+    if (*k > 0){
         word_array[*j][*k] = '\0';
         *j++;
         *k = 0;
     }
 }
 
-/*void continue_indice(int *i, int len, char *chars, char *str)
-{
-    while (&i < len && check_is_char(str[*i], chars))
-        *i++;
-}*/
+
 void fix_k(int *k, int *j, char **word_tab)
 {
-    if (k > 0){
+    if (*k > 0){
         word_tab[*j][*k] = '\0';
-        *j++;
+        (*j)++;
         *k = 0;
     }
 }
@@ -58,8 +54,8 @@ static void while_boucle(int *i, char *str, char *chars)
 {
     int len = my_str_len(str);
 
-    while (*i < len && check_is_char(str[*i], chars))
-        *i++;
+    while (str[*i] && check_is_char(str[*i], chars))
+        (*i)++;
 }
 
 char **my_str_to_word_array_by_chars(char *str, char *chars)
