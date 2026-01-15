@@ -5,7 +5,7 @@
 ## makefile
 ##
 
-CC = epiclang
+CC = gcc
 
 SRC_LIB = lib/my/array/get_len_array_int.c \
 	lib/my/array/mem_alloc_2d_array_int.c \
@@ -48,7 +48,9 @@ SRC_LIB = lib/my/array/get_len_array_int.c \
 	lib/my/file/get_content_proc.c \
 	lib/my/time/get_time_by_sec.c \
 	lib/my/str/convert_int_to_str.c \
-	lib/my/str/convert_str_to_int.c
+	lib/my/str/convert_str_to_int.c \
+	lib/my/array/free_word_array.c \
+	lib/my/convert/convert_kb_to_mb.c
 
 SRC_FEATURE = src/feature/fill_feature.c \
 	src/feature/get_date_time.c \
@@ -61,6 +63,7 @@ SRC_FEATURE = src/feature/fill_feature.c \
 	src/feature/free_feature.c \
 	src/feature/feature_cpu.c \
 	src/feature/mem_feature.c \
+	src/feature/get_cpu.c
 
 SRC_PROCESS = src/process/init_process_tab.c \
 	src/process/fill_process.c \
@@ -92,14 +95,10 @@ all: $(NAME_LIB)
 $(NAME_LIB): $(OBJ_LIB) $(OBJ_FEATURE) $(OBJ_PROCESS) $(OBJ_SCREEN) $(OBJ_MAIN)
 	ar rc $(NAME_LIB) $(OBJ_LIB)
 	mv $(NAME_LIB) lib
-	$(CC) $(OBJ_FEATURE) $(OBJ_PROCESS) $(OBJ_SCREEN) $(OBJ_MAIN) $(CFLAGS) -I include -Llib -lbig -lncurses -o my_top
+	$(CC) -g -O0 -Wall -Wextra $(OBJ_FEATURE) $(OBJ_PROCESS) $(OBJ_SCREEN) $(OBJ_MAIN) $(CFLAGS) -I include -Llib -lbig -lncurses -o my_top
 
 clean:
-	rm -f $(OBJ_LIB)
-	rm -f $(OBJ_FEATURE)
-	rm -f $(OBJ_MAIN)
-	rm -f $(OBJ_PROCESS)
-	rm -f $(OBJ_SCREEN)
+	rm -f $(OBJ_LIB) $(OBJ_FEATURE) $(OBJ_MAIN) $(OBJ_PROCESS) $(OBJ_SCREEN)
 
 fclean: clean
 	rm -f $(NAME_LIB)
