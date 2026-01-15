@@ -31,6 +31,21 @@ int count_tab_word_by_chars(char *str, char *chars)
     return nbr_tab;
 }
 
+void end_word(char **word_array, int *k, int *j)
+{
+    if (k > 0){
+        word_array[*j][*k] = '\0';
+        *j++;
+        *k = 0;
+    }
+}
+
+/*void continue_indice(int *i, int len, char *chars, char *str)
+{
+    while (&i < len && check_is_char(str[*i], chars))
+        *i++;
+}*/
+
 char **my_str_to_word_array_by_chars(char *str, char *chars)
 {
     int len = my_str_len(str);
@@ -39,18 +54,26 @@ char **my_str_to_word_array_by_chars(char *str, char *chars)
     int j = 0;
     int k = 0;
 
-    word_tab = mem_alloc_2d_array_str(nbr_tab + 1, 100);
+    word_tab = mem_alloc_2d_array_str(nbr_tab + 2, 100);
     for (int i = 0; i < len; i++){
         if (check_is_char(str[i], chars)){
-            i++;
-            word_tab[j][k] = '\0';
-            j++;
-            k = 0;
+            if (k > 0){
+                word_tab[j][k] = '\0';
+                j++;
+                k = 0;
+            }
+            while(i < len && check_is_char(str[i], chars))
+                i++;
+            i--;
+            continue;
         }
         word_tab[j][k] = str[i];
         k++;
     }
-    word_tab[j][k] = '\0';
-    word_tab[j + 1] = NULL;
+    if (k > 0) {
+        word_tab[j][k] = '\0';
+        j++;
+    }
+    word_tab[j] = NULL;
     return word_tab;
 }
