@@ -16,6 +16,8 @@ void fill_all_process(feature_upper_t *feature_upper, process_t *process)
     int i = 0;
 
     while (d != NULL){
+        if (i >= feature_upper->nbr_task_total)
+            break;
         if (my_str_is_num(d->d_name)){
             snprintf(path, sizeof(path), "/proc/%s/stat", d->d_name);
             snprintf(path2, sizeof(path2), "/proc/%s/statm", d->d_name);
@@ -33,10 +35,9 @@ void fill_process(char *path1, char *path2, process_t *process)
     char *content_2 = get_content_proc(path2);
 
     free(process->name_cmd);
-    free(process->user);
     process->name_cmd = malloc(sizeof(char) * 1000);
-    process->user = malloc(sizeof(char) * 1000);
-    sscanf(content, "%d (%[^)]) %c %*d %*d %*d %*d %*d %*u %*u %*u %*u %*u %*lu"
+    sscanf(content, "%d (%[^)]) %c %*d %*d %*d %*d %*d %*u"
+        " %*u %*u %*u %*u %*lu"
         "%*lu %*ld %*ld %d %d %*d %*d %*u %*lu %ld",
         &process->pid, process->name_cmd, &process->state,
         &process->priority, &process->nice_value,
@@ -44,7 +45,8 @@ void fill_process(char *path1, char *path2, process_t *process)
     sscanf(content_2, "%*ld %*ld %ld", &process->shared);
     process->shared = (process->shared * 4096) / 1024;
     process->resident = (process->resident * 4096) / 1024;
-    process->user = "ethan";
+    free(process->user);
+    process->user = strdup("ethan");
     free(content);
     free(content_2);
 }

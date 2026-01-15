@@ -11,9 +11,7 @@ void print_process(feature_upper_t *feature_upper)
 {
     process_t *process = init_process_tab(feature_upper);
 
-    fill_all_process(feature_upper, process);
-    sort_process(feature_upper, process);
-    for (int i = 0; i < 12; i++) {
+    for (int i = 0; i < 11; i++) {
         printw("%7d %s %6d%4d%8s %6ld %6ld %c%6.1f%6.1f%10s %s \n",
             process[i].pid, process[i].user,
             process[i].priority, process[i].nice_value,
@@ -25,6 +23,9 @@ void print_process(feature_upper_t *feature_upper)
     }
     for (int i = 0; i < feature_upper->nbr_task_total; i++) {
         free(process[i].name_cmd);
+        free(process[i].user);
+        free(process[i].virtual_mem_size);
+        free(process[i].time_up);
     }
     free(process);
 }
