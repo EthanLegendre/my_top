@@ -96,7 +96,10 @@ $(NAME_LIB): $(OBJ_LIB) $(OBJ_FEATURE) $(OBJ_PROCESS) $(OBJ_SCREEN) $(OBJ_MAIN)
 
 clean:
 	rm -f $(OBJ_LIB)
-	rm -f $(OBJ)
+	rm -f $(OBJ_FEATURE)
+	rm -f $(OBJ_MAIN)
+	rm -f $(OBJ_PROCESS)
+	rm -f $(OBJ_SCREEN)
 
 fclean: clean
 	rm -f $(NAME_LIB)
