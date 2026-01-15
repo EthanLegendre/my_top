@@ -5,7 +5,7 @@
 ## makefile
 ##
 
-CC = gcc
+CC = epiclang
 
 SRC_LIB = lib/my/array/get_len_array_int.c \
 	lib/my/array/mem_alloc_2d_array_int.c \
