@@ -31,13 +31,10 @@ int main(int argc, char **argv)
     feature_upper_t *feature_upper;
     int delay = check_delay(argc, argv);
     int frame = check_frame(argc, argv);
-    process_t *process;
 
     dash_h(argc, argv);
     feature_upper = init_feature();
     fill_feature(feature_upper);
-    process = init_process_tab(feature_upper);
-    fill_all_process(feature_upper, process);
     manage_screen(feature_upper, delay, frame);
     return 0;
 }

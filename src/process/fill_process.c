@@ -21,7 +21,7 @@ void fill_all_process(feature_upper_t *feature_upper, process_t *process)
         if (my_str_is_num(d->d_name)){
             snprintf(path, sizeof(path), "/proc/%s/stat", d->d_name);
             snprintf(path2, sizeof(path2), "/proc/%s/statm", d->d_name);
-            fill_process(path, path2, &process[i]);
+            fill_process(path, path2, &process[i], feature_upper);
             i++;
         }
         d = readdir(dir);
@@ -29,7 +29,7 @@ void fill_all_process(feature_upper_t *feature_upper, process_t *process)
     closedir(dir);
 }
 
-void fill_process(char *path1, char *path2, process_t *process)
+void fill_process(char *path1, char *path2, process_t *process, feature_upper_t *feature_upper)
 {
     char *content = get_content_proc(path1);
     char *content_2 = get_content_proc(path2);
@@ -47,6 +47,7 @@ void fill_process(char *path1, char *path2, process_t *process)
     process->resident = (process->resident * 4096) / 1024;
     free(process->user);
     process->user = strdup("ethan");
+    process->mem_usage = (process->resident / (feature_upper->mem_total * 1024) * 100);
     free(content);
     free(content_2);
 }

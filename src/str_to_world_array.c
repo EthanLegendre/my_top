@@ -29,16 +29,17 @@ static int count_word(const char *str, char sep)
 
     if (str == NULL)
         return 0;
+
     while (str[pos] != '\0') {
         skip_sep(str, sep, &pos);
-        if (str[pos] != '\0') {
-            count++;
-            skip_word(str, sep, &pos);
-        }
-        pos++;
+        if (str[pos] == '\0')
+            break;
+        count++;
+        skip_word(str, sep, &pos);
     }
     return count;
 }
+
 
 static int get_word_len(char *str, int pos, char sep)
 {
@@ -61,6 +62,7 @@ static char *word_extractor(char *str, int pos, char sep)
     for (int i = 0; i < len; i++) {
         word[i] = str[pos + i];
     }
+    word[len] = '\0';
     return word;
 }
 
@@ -82,7 +84,7 @@ char **test_error(char **array, int idx)
 
 char **fill_array(char *str, int word, char sep)
 {
-    char **array = malloc(sizeof(char*) * word + 1);
+    char **array = malloc(sizeof(char*) * (word + 1));
     int pos = 0;
     int idx = 0;
 
