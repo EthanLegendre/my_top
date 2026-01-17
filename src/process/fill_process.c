@@ -29,7 +29,8 @@ void fill_all_process(feature_upper_t *feature_upper, process_t *process)
     closedir(dir);
 }
 
-void fill_process(char *path1, char *path2, process_t *process, feature_upper_t *feature_upper)
+void fill_process(char *path1, char *path2,
+    process_t *process, feature_upper_t *feature_upper)
 {
     char *content = get_content_proc(path1);
     char *content_2 = get_content_proc(path2);
@@ -47,7 +48,8 @@ void fill_process(char *path1, char *path2, process_t *process, feature_upper_t 
     process->resident = (process->resident * 4096) / 1024;
     free(process->user);
     process->user = strdup(get_user(process->pid));
-    process->mem_usage = (process->resident / (feature_upper->mem_total * 1024) * 100);
+    process->mem_usage = (process->resident /
+        (feature_upper->mem_total * 1024) * 100);
     free(content);
     free(content_2);
 }

@@ -17,7 +17,7 @@ char *get_user(int pid)
 
     snprintf(path, sizeof(path), "/proc/%d/status", pid);
     file = fopen(path, "r");
-    while(fgets(line, sizeof(line), file)){
+    while (fgets(line, sizeof(line), file)){
         if (!strncmp(line, "Uid:", 4)){
             sscanf(line + 4, "%u", &uid);
             fclose(file);

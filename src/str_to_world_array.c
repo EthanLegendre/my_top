@@ -29,7 +29,6 @@ static int count_word(const char *str, char sep)
 
     if (str == NULL)
         return 0;
-
     while (str[pos] != '\0') {
         skip_sep(str, sep, &pos);
         if (str[pos] == '\0')
@@ -39,7 +38,6 @@ static int count_word(const char *str, char sep)
     }
     return count;
 }
-
 
 static int get_word_len(char *str, int pos, char sep)
 {

@@ -7,6 +7,17 @@
 
 #include "../../include/top.h"
 
+void free_some_process(feature_upper_t *feature_upper, process_t *process)
+{
+    for (int i = 0; i < feature_upper->nbr_task_total; i++) {
+        free(process[i].name_cmd);
+        free(process[i].user);
+        free(process[i].virtual_mem_size);
+        free(process[i].time_up);
+    }
+    free(process);
+}
+
 void print_process(feature_upper_t *feature_upper)
 {
     process_t *process = init_process_tab(feature_upper);
@@ -23,14 +34,8 @@ void print_process(feature_upper_t *feature_upper)
             process[i].shared, process[i].state,
             process[i].cpu_usage, process[i].mem_usage,
             process[i].time_up, process[i].name_cmd);
-            move(i + 7, 0);
-            clrtoeol();
+        move(i + 7, 0);
+        clrtoeol();
     }
-    for (int i = 0; i < feature_upper->nbr_task_total; i++) {
-        free(process[i].name_cmd);
-        free(process[i].user);
-        free(process[i].virtual_mem_size);
-        free(process[i].time_up);
-    }
-    free(process);
+    free_some_process(feature_upper, process);
 }
