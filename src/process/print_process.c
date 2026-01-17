@@ -15,7 +15,7 @@ void print_process(feature_upper_t *feature_upper)
     fill_all_process(feature_upper, process);
     sort_process(feature_upper, process);
     for (int i = 0; i < nbr_line_to_print; i++) {
-        printw("%7d %s %6d%4d%8s %6ld %6ld %c%6.1f%6.1f%10s %s \n",
+        printw("%7d %-6s%6d%4d%8s %6ld %6ld %c%6.1f%6.1f%10s %s \n",
             process[i].pid, process[i].user,
             process[i].priority, process[i].nice_value,
             process[i].virtual_mem_size,

@@ -19,6 +19,8 @@
     #define IRQ 6
     #define SOFTIRQ 7
     #include <string.h>
+    #include <pwd.h>
+    #include <sys/types.h>
 
 typedef struct feature_upper {
     char *day_time;
@@ -105,4 +107,6 @@ void sort_process(feature_upper_t *feature_upper, process_t *process);
 void free_process(process_t *process);
 void get_cpu(feature_upper_t *feature_upper);
 void free_feature(feature_upper_t *feature_upper);
+char *get_user(int pid);
+
 #endif /* !TOP */

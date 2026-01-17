@@ -46,7 +46,7 @@ void fill_process(char *path1, char *path2, process_t *process, feature_upper_t 
     process->shared = (process->shared * 4096) / 1024;
     process->resident = (process->resident * 4096) / 1024;
     free(process->user);
-    process->user = strdup("ethan");
+    process->user = strdup(get_user(process->pid));
     process->mem_usage = (process->resident / (feature_upper->mem_total * 1024) * 100);
     free(content);
     free(content_2);

@@ -69,7 +69,8 @@ SRC_PROCESS = src/process/init_process_tab.c \
 	src/process/fill_process.c \
 	src/process/print_process.c \
 	src/process/sort_process.c \
-	src/process/free_process.c
+	src/process/free_process.c \
+	src/process/get_user.c
 
 SRC_SCREEN = src/screen/manage_screen.c
 
