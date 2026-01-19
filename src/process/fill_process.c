@@ -29,27 +29,48 @@ void fill_all_process(feature_upper_t *feature_upper, process_t *process)
     closedir(dir);
 }
 
+char *convert_virtual_mem(unsigned long n)
+{
+    char *final = malloc(sizeof(char) * 11);
+    float n_convert = n / (1024 * 1024);
+
+    if (n > 9999999999){
+        n_convert /= 1024;
+        snprintf(final, sizeof(final), "%.1fg", n_convert);
+    } else {
+        n /= (1024 * 1024);
+        snprintf(final, sizeof(final), "%lu", n);
+    }
+    return final;
+}
+
+void free_process_1(char *content, char *content_2)
+{
+    free(content);
+    free(content_2);
+}
+
 void fill_process(char *path1, char *path2,
     process_t *process, feature_upper_t *feature_upper)
 {
     char *content = get_content_proc(path1);
     char *content_2 = get_content_proc(path2);
+    unsigned long mv;
 
     free(process->name_cmd);
     process->name_cmd = malloc(sizeof(char) * 1000);
     sscanf(content, "%d (%[^)]) %c %*d %*d %*d %*d %*d %*u"
         " %*u %*u %*u %*u %*lu"
-        "%*lu %*ld %*ld %d %d %*d %*d %*u %*lu %ld",
+        "%*lu %*ld %*ld %d %d %*d %*d %*lu %lu %ld",
         &process->pid, process->name_cmd, &process->state,
-        &process->priority, &process->nice_value,
-        &process->resident);
+        &process->priority, &process->nice_value, &mv, &process->resident);
     sscanf(content_2, "%*ld %*ld %ld", &process->shared);
     process->shared = (process->shared * 4096) / 1024;
     process->resident = (process->resident * 4096) / 1024;
     free(process->user);
     process->user = strdup(get_user(process->pid));
+    process->virtual_mem_size = strdup(convert_virtual_mem(mv));
     process->mem_usage = (process->resident /
         (feature_upper->mem_total * 1024) * 100);
-    free(content);
-    free(content_2);
+    free_process_1(content, content_2);
 }
