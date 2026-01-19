@@ -24,7 +24,7 @@ void print_process(feature_upper_t *feature_upper)
     int nbr_line_to_print = LINES - 7;
 
     fill_all_process(feature_upper, process);
-    //sort_process(feature_upper, process);
+    sort_process(feature_upper, process);
     for (int i = 0; i < nbr_line_to_print; i++) {
         if (process[i].state == 'R')
             attron(A_BOLD);
