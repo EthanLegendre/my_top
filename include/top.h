@@ -10,7 +10,6 @@
     #include "../include/biglib.h"
     #include <ncurses.h>
     #include <utime.h>
-    #define VALUE 1000007
     #define USER 1
     #define NICE 2
     #define SYSTEM 3

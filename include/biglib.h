@@ -16,6 +16,7 @@
     #include <stdio.h>
     #include <time.h>
     #include <string.h>
+    #define VALUE 1000007
 
 int get_len_tab_int(int **tab);
 int get_len_tab_str(char **tab);
