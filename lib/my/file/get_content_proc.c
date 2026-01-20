@@ -38,7 +38,6 @@ char *get_content_proc(char *file)
     if (!buf || !out){
         free(buf);
         free(out);
-        fclose(f);
         return NULL;
     }
     out[0] = '\0';
