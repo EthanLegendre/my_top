@@ -35,8 +35,12 @@ char *get_content_proc(char *file)
         return NULL;
     buf = malloc(VALUE);
     out = malloc(VALUE);
-    if (!buf || !out)
+    if (!buf || !out){
+        free(buf);
+        free(out);
+        fclose(f);
         return NULL;
+    }
     out[0] = '\0';
     while (fgets(buf, VALUE, f))
         manage_buffer(out, &used, buf);

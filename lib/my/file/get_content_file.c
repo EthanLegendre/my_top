@@ -12,7 +12,7 @@
 #include <string.h>
 
 
-char *get_content_proc(char *file)
+char *get_content_file(char *file)
 {
     FILE *f = fopen(file, "r");
     char *buffer = malloc(sizeof(char) * 1000000);
