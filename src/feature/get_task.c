@@ -16,6 +16,8 @@ void check_task_state(char *file_proc, int *task_state)
     char state;
     int i = 0;
 
+    if (!content_file)
+        return;
     sscanf(content_file, "%*d (%*[^)]) %c", &state);
     if (state == 'R')
         task_state[0]++;

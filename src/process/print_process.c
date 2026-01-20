@@ -21,13 +21,13 @@ void free_some_process(feature_upper_t *feature_upper, process_t *process)
 void print_process(feature_upper_t *feature_upper)
 {
     process_t *process = init_process_tab(feature_upper);
-    int nbr_line_to_print = LINES - 7;
+    int max_lines = LINES - 7;
+    int max_print = feature_upper->nbr_task_total;
 
+    if (max_lines < max_print)
+        max_print = max_lines;
     fill_all_process(feature_upper, process);
-    sort_process(feature_upper, process);
-    for (int i = 0; i < nbr_line_to_print; i++) {
-        if (process[i].state == 'R')
-            attron(A_BOLD);
+    for (int i = 0; i < max_print; i++) {
         printw("%7d %-6s%6d%4d%8s %6ld %6ld %c%6.1f%6.1f%10s %s \n",
             process[i].pid, process[i].user,
             process[i].priority, process[i].nice_value,
@@ -35,8 +35,7 @@ void print_process(feature_upper_t *feature_upper)
             process[i].shared, process[i].state,
             process[i].cpu_usage, process[i].mem_usage,
             process[i].time_up, process[i].name_cmd);
-        attroff(A_BOLD);
-        move(i + 7, 0);
+        move(i + 8, 0);
         clrtoeol();
     }
     free_some_process(feature_upper, process);

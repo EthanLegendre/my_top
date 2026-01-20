@@ -11,7 +11,7 @@
 int check_delay(int argc, char **argv)
 {
     for (int i = 0; i < argc; i++){
-        if (!strcmp(argv[i], "-d"))
+        if (!strcmp(argv[i], "-d") && argv[i + 1])
             return atoi(argv[i + 1]);
     }
     return 3;
@@ -20,7 +20,7 @@ int check_delay(int argc, char **argv)
 int check_frame(int argc, char **argv)
 {
     for (int i = 0; i < argc; i++){
-        if (!strcmp(argv[i], "-n"))
+        if (!strcmp(argv[i], "-n") && argv[i + 1])
             return atoi(argv[i + 1]);
     }
     return -1;

@@ -50,6 +50,22 @@ void free_process_1(char *content, char *content_2)
     free(content_2);
 }
 
+void fill_process_2(unsigned long mv, process_t *process,
+    feature_upper_t *feature_upper)
+{
+    free(process->user);
+    process->user = strdup(get_user(process->pid));
+    process->virtual_mem_size = strdup(convert_virtual_mem(mv));
+    process->mem_usage = (process->resident /
+        (feature_upper->mem_total * 1024) * 100);
+}
+
+static void new_name(process_t *process)
+{
+    free(process->name_cmd);
+    process->name_cmd = malloc(sizeof(char) * 1000);
+}
+
 void fill_process(char *path1, char *path2,
     process_t *process, feature_upper_t *feature_upper)
 {
@@ -57,8 +73,12 @@ void fill_process(char *path1, char *path2,
     char *content_2 = get_content_proc(path2);
     unsigned long mv;
 
-    free(process->name_cmd);
-    process->name_cmd = malloc(sizeof(char) * 1000);
+    if (!content || !content_2){
+        free(content);
+        free(content_2);
+        return;
+    }
+    new_name(process);
     sscanf(content, "%d (%[^)]) %c %*d %*d %*d %*d %*d %*u"
         " %*u %*u %*u %*u %*lu"
         "%*lu %*ld %*ld %d %d %*d %*d %*lu %lu %ld",
@@ -67,10 +87,6 @@ void fill_process(char *path1, char *path2,
     sscanf(content_2, "%*ld %*ld %ld", &process->shared);
     process->shared = (process->shared * 4096) / 1024;
     process->resident = (process->resident * 4096) / 1024;
-    free(process->user);
-    process->user = strdup(get_user(process->pid));
-    process->virtual_mem_size = strdup(convert_virtual_mem(mv));
-    process->mem_usage = (process->resident /
-        (feature_upper->mem_total * 1024) * 100);
+    fill_process_2(mv, process, feature_upper);
     free_process_1(content, content_2);
 }
