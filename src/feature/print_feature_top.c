@@ -40,7 +40,7 @@ static void print_feature_top_2_2(feature_upper_t *feature_upper)
 
 void print_feature_top_2(feature_upper_t *feature_upper)
 {
-    printw("Task: ");
+    printw("Tasks: ");
     attron(A_BOLD);
     printw("%d", feature_upper->nbr_task_total);
     attroff(A_BOLD);
