@@ -44,6 +44,7 @@ static char *good_format_date(int time_n)
         snprintf(out, 32, "%d:%02d", time_tab[1], time_tab[2]);
     else
         snprintf(out, 32, "%d min", time_tab[2]);
+    free(time_tab);
     return out;
 }
 

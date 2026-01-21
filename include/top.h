@@ -109,5 +109,6 @@ void free_process(process_t *process);
 void get_cpu(feature_upper_t *feature_upper);
 void free_feature(feature_upper_t *feature_upper);
 char *get_user(int pid);
+char **stoa(char *str, char sep);
 
 #endif /* !TOP */

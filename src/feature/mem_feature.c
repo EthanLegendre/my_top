@@ -63,7 +63,7 @@ void mem_features(feature_upper_t *feature_upper)
 
     if (!meminfo)
         return;
-    array = my_str_to_word_array_by_chars(meminfo, "\n");
+    array = stoa(meminfo, '\n');
     if (!array) {
         free(meminfo);
         return;
