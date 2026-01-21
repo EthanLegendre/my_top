@@ -18,6 +18,50 @@ void free_some_process(feature_upper_t *feature_upper, process_t *process)
     free(process);
 }
 
+void print_one_process(process_t *process)
+{
+    printw("%7d %-6s%6d%4d%8s %6ld %6ld %c%6.1f%6.1f%10s %s \n",
+        process->pid, process->user,
+        process->priority, process->nice_value,
+        process->virtual_mem_size, process->resident,
+        process->shared, process->state,
+        process->cpu_usage, process->mem_usage,
+        process->time_up, process->name_cmd);
+}
+
+int get_nbr_task_by_user(process_t *process, char *user)
+{
+    int nbr_task = 0;
+
+    for (int i = 0; process[i].user; i++)
+        if (!strcmp(user, process[i].user))
+            nbr_task++;
+    return nbr_task;
+}
+
+void print_process_by_user(feature_upper_t *feature_upper, char *user)
+{
+    process_t *process = init_process_tab(feature_upper);
+    int max_lines = LINES - 7;
+    int printed = 0;
+
+    fill_all_process(feature_upper, process);
+    for (int i = 0; i < feature_upper->nbr_task_total
+        && printed < max_lines; i++) {
+        if (process[i].user && strcmp(user, process[i].user) == 0) {
+            move(7 + printed, 0);
+            clrtoeol();
+            print_one_process(&process[i]);
+            printed++;
+        }
+    }
+    for (int j = printed; j < max_lines; j++) {
+        move(7 + j, 0);
+        clrtoeol();
+    }
+    free_some_process(feature_upper, process);
+}
+
 void print_process(feature_upper_t *feature_upper)
 {
     process_t *process = init_process_tab(feature_upper);
@@ -28,13 +72,7 @@ void print_process(feature_upper_t *feature_upper)
         max_print = max_lines;
     fill_all_process(feature_upper, process);
     for (int i = 0; i < max_print; i++) {
-        printw("%7d %-6s%6d%4d%8s %6ld %6ld %c%6.1f%6.1f%10s %s \n",
-            process[i].pid, process[i].user,
-            process[i].priority, process[i].nice_value,
-            process[i].virtual_mem_size, process[i].resident,
-            process[i].shared, process[i].state,
-            process[i].cpu_usage, process[i].mem_usage,
-            process[i].time_up, process[i].name_cmd);
+        print_one_process(&process[i]);
         move(i + 8, 0);
         clrtoeol();
     }

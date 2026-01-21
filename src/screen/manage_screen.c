@@ -14,17 +14,21 @@ void init_colors(void)
     init_pair(1, COLOR_BLACK, COLOR_WHITE);
 }
 
-void call_function_print(feature_upper_t *feature_upper)
+void call_function_print(feature_upper_t *feature_upper, char *user)
 {
     print_feature_top(feature_upper);
     print_feature_top_2(feature_upper);
     print_feature_top_3(feature_upper);
     print_feature_top_4(feature_upper);
     print_feature_top_5(feature_upper);
-    print_process(feature_upper);
+    if (!user)
+        print_process(feature_upper);
+    else
+        print_process_by_user(feature_upper, user);
 }
 
-void manage_screen(feature_upper_t *feature_upper, int delay, int frame)
+void manage_screen(feature_upper_t *feature_upper,
+    int delay, int frame, char *user)
 {
     int show = true;
     int status_entry;
@@ -37,7 +41,7 @@ void manage_screen(feature_upper_t *feature_upper, int delay, int frame)
     while ((frame < 0 || i < frame) && show) {
         clear();
         fill_feature(feature_upper);
-        call_function_print(feature_upper);
+        call_function_print(feature_upper, user);
         status_entry = getstr(entry);
         if (status_entry != ERR && !my_strcmp(entry, "exit"))
             show = false;
