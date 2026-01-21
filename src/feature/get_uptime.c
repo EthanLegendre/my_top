@@ -31,20 +31,18 @@ int *get_time_tab(int time_n)
 
 static char *good_format_date(int time_n)
 {
-    int *time_tab = get_time_tab(time_n);
+    int *t = get_time_tab(time_n);
     char *out = malloc(32);
 
-    if (time_tab[0] > 0)
-        snprintf(out, 32, "%d day, %d:%02d", time_tab[0],
-            time_tab[1], time_tab[2]);
-    if (time_tab[0] > 1)
-        snprintf(out, 32, "%d days, %d:%02d", time_tab[0],
-            time_tab[1], time_tab[2]);
-    if (time_tab[1] > 0)
-        snprintf(out, 32, "%d:%02d", time_tab[1], time_tab[2]);
-    else
-        snprintf(out, 32, "%d min", time_tab[2]);
-    free(time_tab);
+    if (t[0] > 0) {
+        snprintf(out, 32, "%d %s, %2d:%02d",
+            t[0], (t[0] == 1 ? "day" : "days"), t[1], t[2]);
+    } else if (t[1] > 0) {
+        snprintf(out, 32, "%d:%02d", t[1], t[2]);
+    } else {
+        snprintf(out, 32, "%d min", t[2]);
+    }
+    free(t);
     return out;
 }
 
