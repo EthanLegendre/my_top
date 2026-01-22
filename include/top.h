@@ -102,7 +102,7 @@ void fill_all_process(feature_upper_t *feature_upper,
     process_t *process);
 void fill_process(char *path1, char *path2, process_t *process,
     feature_upper_t *feature_upper);
-void print_process(feature_upper_t *feature_upper);
+void print_process(feature_upper_t *feature_upper, int indice);
 void print_process_by_user(feature_upper_t *feature_upper, char *user);
 void sort_process(feature_upper_t *feature_upper, process_t *process);
 void free_process(process_t *process);
