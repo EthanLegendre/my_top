@@ -40,19 +40,19 @@ static void print_feature_top_2_2(feature_upper_t *feature_upper)
 
 void print_feature_top_2(feature_upper_t *feature_upper)
 {
-    printw("Tasks: ");
+    printw("Tasks:\t");
     attron(A_BOLD);
     printw("%d", feature_upper->nbr_task_total);
     attroff(A_BOLD);
-    printw(" total,   ");
+    printw(" total,    ");
     attron(A_BOLD);
     printw("%d", feature_upper->nrb_task_running);
     attroff(A_BOLD);
-    printw(" running,  ");
+    printw(" running,    ");
     attron(A_BOLD);
     printw("%d", feature_upper->nbr_task_sleeping);
     attroff(A_BOLD);
-    printw(" sleeping,  ");
+    printw(" sleeping,    ");
     print_feature_top_2_2(feature_upper);
 }
 
