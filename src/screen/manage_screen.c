@@ -39,7 +39,7 @@ void check_key(int *indice)
 }
 
 void manage_screen(feature_upper_t *feature_upper,
-    int delay, int frame, char *user)
+    float delay, int frame, char *user)
 {
     int show = true;
     int status_entry;

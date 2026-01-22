@@ -8,13 +8,13 @@
 #include "../include/biglib.h"
 #include "../include/top.h"
 
-int check_delay(int argc, char **argv)
+float check_delay(int argc, char **argv)
 {
     for (int i = 0; i < argc; i++){
         if (!strcmp(argv[i], "-d") && argv[i + 1])
-            return atoi(argv[i + 1]);
+            return atof(argv[i + 1]);
     }
-    return 3;
+    return 3.0;
 }
 
 int check_frame(int argc, char **argv)
