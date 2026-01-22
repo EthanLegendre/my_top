@@ -62,7 +62,7 @@ void print_process_by_user(feature_upper_t *feature_upper, char *user)
     free_some_process(feature_upper, process);
 }
 
-void print_process(feature_upper_t *feature_upper)
+void print_process(feature_upper_t *feature_upper, int indice)
 {
     process_t *process = init_process_tab(feature_upper);
     int max_lines = LINES - 7;
@@ -72,7 +72,11 @@ void print_process(feature_upper_t *feature_upper)
         max_print = max_lines;
     fill_all_process(feature_upper, process);
     for (int i = 0; i < max_print; i++) {
-        print_one_process(&process[i]);
+        if (LINES - 7 <= feature_upper->nbr_task_total)
+            print_one_process(&process[indice]);
+        else
+            print_one_process(&process[i]);
+        indice++;
         move(i + 8, 0);
         clrtoeol();
     }
