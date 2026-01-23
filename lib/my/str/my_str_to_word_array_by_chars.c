@@ -19,6 +19,12 @@ int check_is_char(char c, char *chars)
     return 0;
 }
 
+static void increment_indice(char *str, char *chars, int *i)
+{
+    while (str[*i] && !check_is_char(str[*i], chars))
+        (*i)++;
+}
+
 int count_tab_word_by_chars(char *str, char *chars)
 {
     int i = 0;
@@ -29,8 +35,7 @@ int count_tab_word_by_chars(char *str, char *chars)
             i++;
         if (str[i]) {
             nbr_tab++;
-            while (str[i] && !check_is_char(str[i], chars))
-                i++;
+            increment_indice(str, chars, &i);
         }
     }
     return nbr_tab;
