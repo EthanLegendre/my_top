@@ -72,14 +72,13 @@ static void new_name(process_t *process)
     process->name_cmd = malloc(sizeof(char) * 1000);
 }
 
-static char *fill_time(unsigned long ut, unsigned long uv)
+static void fill_time(process_t *process, unsigned long ut, unsigned long uv)
 {
     unsigned long sec = 0;
     unsigned long min = 0;
     unsigned long mili = ut;
     unsigned long last = 0;
-    char *str = NULL;
-    int size = 0;
+    char final[32];
 
     ut += uv;
     ut *= 100;
@@ -87,10 +86,9 @@ static char *fill_time(unsigned long ut, unsigned long uv)
     sec = ut / 100;
     min = sec / 60;
     mili = sec % 60;
-    size = snprintf(NULL, 0, "%lu:%02lu.%02lu", min, sec, mili);
-    str = malloc(sizeof(char) * (size) + 1);
-    sprintf(str, "%lu:%02lu.%02lu", min, mili, (ut % 100));
-    return str;
+    snprintf(final, sizeof(final), "%lu:%02lu.%02lu", min, mili, (ut % 100));
+    free(process->time_up);
+    process->time_up = strdup(final);
 }
 
 void fill_process(char *path1, char *path2,
@@ -111,8 +109,7 @@ void fill_process(char *path1, char *path2,
     sscanf(content_2, "%*ld %*ld %ld", &process->shared);
     process->shared = (process->shared * 4096) / 1024;
     process->resident = (process->resident * 4096) / 1024;
-    free(process->time_up);
-    process->time_up = strdup(fill_time(ut, uv));
+    fill_time(process, ut, uv);
     fill_process_2(mv, process, feature_upper);
     free_process_1(content, content_2);
 }

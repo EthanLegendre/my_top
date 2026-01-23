@@ -14,7 +14,7 @@ float check_delay(int argc, char **argv)
         if (!strcmp(argv[i], "-d") && argv[i + 1])
             return atof(argv[i + 1]);
     }
-    return 3.0;
+    return 1.0;
 }
 
 int check_frame(int argc, char **argv)
