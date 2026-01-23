@@ -34,14 +34,12 @@ char *convert_virtual_mem(unsigned long n)
     char *final = malloc(sizeof(char) * 11);
     float n_convert = (float)n / (1024 * 1024);
 
-    if (!final)
-        return NULL;
-    if (n > 9999999999){
+    if (n >= 1024 * 1024 * 1024) {
         n_convert /= 1024;
-        snprintf(final, sizeof(final), "%.1fg", n_convert);
+        snprintf(final, 11, "%.1fg", n_convert);
     } else {
-        n /= (1024 * 1024);
-        snprintf(final, sizeof(final), "%lu", n);
+        n /= 1024;
+        snprintf(final, 11, "%lu", n);
     }
     return final;
 }
