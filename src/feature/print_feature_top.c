@@ -121,7 +121,7 @@ void print_feature_top_4(feature_upper_t *feature_upper)
 
 void print_feature_top_5(feature_upper_t *feature_upper)
 {
-    printw("MiB Swap :  ");
+    printw("MiB Swap:  ");
     attron(A_BOLD);
     printw("%.1f", feature_upper->swap_total);
     attroff(A_BOLD);
